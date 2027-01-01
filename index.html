@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#050a05">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Tradutor Retrô</title>
+
+<style>
+  /* FONTE "Retro Pixel 8" — original, desenhada para este projeto (pixels 5x7), uso livre.
+     Está embutida aqui em base64, então funciona 100% sem internet. */
+  @font-face {
+    font-family: "Retro Pixel 8";
+    src: url("data:font/woff;base64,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") format("woff");
+    font-display: block;
+  }
+
+  /* ==========================================================
+     TEMA — cores e brilho de TODOS os widgets ficam só aqui.
+     Para trocar o visual (âmbar, Game Boy...), mude estas linhas.
+     ========================================================== */
+  :root {
+    --bg:    #050a05;   /* fundo da tela */
+    --bg-hi: #0b180b;   /* centro do fundo */
+    --fg:    #39ff14;   /* texto principal */
+    --soft:  #4fc238;   /* texto secundário (legível) */
+    --dim:   #1d7a0a;   /* bordas e detalhes */
+    --off:   #0d2a07;   /* bloco apagado da barra */
+    --warn:  #ffb000;   /* aviso (ex.: sem internet) */
+    --glow-rgb: 57,255,20;   /* cor do brilho (mesma do --fg, em números) */
+    --warn-rgb: 255,176,0;   /* cor do aviso (mesma do --warn, em números) */
+    --glow:  0 0 6px var(--fg), 0 0 18px rgba(var(--glow-rgb),.45);
+    --glow-warn: 0 0 6px var(--warn), 0 0 14px rgba(var(--warn-rgb),.55);
+    /* tamanhos dos textos pequenos (o ajuste "texto grande" aumenta todos de uma vez) */
+    --fs-xs: 8px; --fs-date: 16px; --fs-read: 15px; --fs-title: 16px;
+    --font:  "Retro Pixel 8", ui-monospace, monospace;
+    /* textos longos (notas) ficam numa fonte comum, que cansa menos para ler */
+    --font-read: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  }
+
+  /* ---------- TEMAS (escolhidos em Ajustes) ---------- */
+  html[data-theme="amber"] {
+    --bg:#0a0700; --bg-hi:#1a1000; --fg:#ffb000; --soft:#d99a1c; --dim:#7a5300; --off:#2a1c00;
+    --warn:#ff5a36; --glow-rgb:255,176,0; --warn-rgb:255,90,54;
+  }
+  html[data-theme="blue"] {
+    --bg:#030912; --bg-hi:#071a2e; --fg:#4dc3ff; --soft:#3fa3d6; --dim:#17577a; --off:#0a2a40;
+    --warn:#ffb000; --glow-rgb:77,195,255; --warn-rgb:255,176,0;
+  }
+  html[data-theme="contrast"] {   /* alto contraste: branco no preto, sem brilho nem linhas */
+    --bg:#000; --bg-hi:#000; --fg:#fff; --soft:#e6e6e6; --dim:#bdbdbd; --off:#333;
+    --warn:#ffd400; --glow:none; --glow-warn:none; --glow-rgb:255,255,255; --warn-rgb:255,212,0;
+  }
+  html[data-theme="red"] {    /* vermelho vivo de monitor antigo, fundo avermelhado */
+    --bg:#140303; --bg-hi:#2c0a07; --fg:#ff3a24; --soft:#d02e1c; --dim:#80190f; --off:#34100b;
+    --warn:#ffb000; --glow-rgb:255,58,36; --warn-rgb:255,176,0;
+  }
+  html[data-theme="night"] {  /* noite: brasa escura, contraste baixo, sem brilho nem movimento (poupa os olhos e o sono) */
+    --bg:#040100; --bg-hi:#080200; --fg:#c4531f; --soft:#a24a22; --dim:#5a260f; --off:#1c0a04;
+    --warn:#d98a2e; --glow:none; --glow-warn:none; --glow-rgb:196,83,31; --warn-rgb:217,138,46;
+  }
+  html[data-theme="night"] .app { box-shadow: 0 0 0 4px #0c0602, inset 0 0 40px rgba(0,0,0,.8); }
+  html[data-theme="night"] .app::after { display: none; }
+  html[data-theme="night"] *, html[data-theme="night"] *::before, html[data-theme="night"] *::after { animation: none !important; }
+  html[data-theme="paper"] {  /* papel: texto escuro em fundo claro, sem brilho (o mais confortável para ler muito, de dia) */
+    --bg:#e4e0d2; --bg-hi:#eeeade; --fg:#22221c; --soft:#4b4a3f; --dim:#8b8774; --off:#d2cebd;
+    --warn:#a63d0c; --glow:none; --glow-warn:none; --glow-rgb:34,34,28; --warn-rgb:166,61,12;
+  }
+  html[data-theme="paper"], html[data-theme="paper"] body { background: var(--bg); }
+  html[data-theme="paper"] .app { box-shadow: 0 0 0 4px #bdb8a4, inset 0 0 40px rgba(120,110,80,.18); }
+  html[data-theme="paper"] .app::after { display: none; }
+  html[data-theme="paper"] #noteTitle, html[data-theme="paper"] #noteText, html[data-theme="paper"] .fld { background: rgba(255,255,255,.55); }
+  html[data-theme="paper"] input[type="time"].fld { color-scheme: light; }
+  html[data-theme="paper"] .diskhero svg { filter: none; }
+  /* BRILHO (Ajustes): vale para qualquer tema; NOITE, CONTRASTE e PAPEL já vêm sem brilho */
+  html[data-glow="soft"]:not([data-theme="night"]):not([data-theme="contrast"]):not([data-theme="paper"]) {
+    --glow: 0 0 3px rgba(var(--glow-rgb),.55); --glow-warn: 0 0 3px rgba(var(--warn-rgb),.55);
+  }
+  html[data-glow="soft"] .app::after { opacity: .5; }
+  html[data-glow="none"] { --glow: none; --glow-warn: none; }
+  html[data-glow="none"] .app::after { display: none; }
+  html[data-glow="none"] .diskhero svg { filter: none; }
+  html[data-glow="none"]:not([data-theme="paper"]) .app, html[data-glow="soft"]:not([data-theme="paper"]) .app { box-shadow: 0 0 0 4px #111, inset 0 0 40px rgba(0,0,0,.8); }
+  /* LETRA (Ajustes): "legível" usa a letra comum do aparelho em todo o app; só os números grandes do relógio continuam em pixel */
+  html[data-font="read"] { --font: var(--font-read); --fs-xs: 12px; }
+  html[data-font="read"] .time { font-family: "Retro Pixel 8", monospace; }
+  html[data-theme="contrast"] .app { box-shadow: 0 0 0 4px #333; }
+  html[data-theme="contrast"] .app::after { display: none; }
+  html[data-text="large"] { --fs-xs: 16px; --fs-date: 24px; --fs-read: 20px; --fs-title: 20px; }
+
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; background: #000; }
+  body { display: grid; place-items: center; font-family: var(--font); color: var(--fg); }
+
+  /* ---------- moldura (a "tela" do aparelho) ---------- */
+  .app {
+    position: relative; overflow: hidden;
+    width: min(92vw, 360px);
+    height: min(92vh, 640px); height: min(92dvh, 640px);
+    padding: 16px 16px 14px;
+    display: flex; flex-direction: column; gap: 12px;
+    background: radial-gradient(ellipse at center, var(--bg-hi) 0%, var(--bg) 100%);
+    border: 4px solid var(--dim);
+    border-radius: 22px;
+    box-shadow: 0 0 0 4px #111, 0 0 30px rgba(var(--glow-rgb),.25), inset 0 0 40px rgba(0,0,0,.8);
+    text-shadow: var(--glow);
+  }
+  .app::after { /* linhas de varredura bem leves */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,.18) 0 2px, transparent 2px 4px);
+  }
+
+  /* ---------- barra de cima: SYS e bateria (valem para todos os cartões) ---------- */
+  .sysbar { display: flex; justify-content: space-between; font-size: var(--fs-xs); color: var(--soft); text-shadow: none; }
+  #sys.off { color: var(--warn); text-shadow: var(--glow-warn); animation: blink 1s steps(1) infinite; }
+
+  /* ---------- área dos cartões ---------- */
+  .cards { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .card { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+
+  /* ---------- barra de baixo: troca de cartão ---------- */
+  .nav { display: flex; gap: 4px; }
+  .app.editing .nav { display: none; }       /* escrevendo: some, para dar espaço */
+
+  button, input, textarea { font: inherit; color: inherit; }
+  button {
+    min-height: 44px; padding: 8px 10px; cursor: pointer;
+    background: transparent; border: 2px solid var(--fg); border-radius: 8px;
+    font-family: var(--font); font-size: 16px; text-shadow: var(--glow);
+  }
+  button:active { background: var(--off); }
+  button.quiet { border-color: var(--dim); color: var(--soft); text-shadow: none; }
+  button.ask   { border-color: var(--warn); color: var(--warn); text-shadow: var(--glow-warn); }
+  .nav button { flex: 1; min-width: 0; padding: 8px 2px; border-color: var(--dim); color: var(--soft); text-shadow: none; }
+  .nav button[aria-selected="true"] { border-color: var(--fg); color: var(--fg); text-shadow: var(--glow); background: var(--off); }
+  :is(button, input, textarea):focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+
+  .ntop { display: flex; justify-content: space-between; align-items: center; font-size: 16px; }
+
+  .crow { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+  .crow button { flex: 1 1 40%; }
+
+  .sbody { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding-bottom: 36px;
+           /* borda de baixo esmaecida: avisa que ainda tem opções para rolar */
+           -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
+                   mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent); }
+  .glabel { display: block; font-size: var(--fs-xs); color: var(--soft); text-shadow: none; margin-bottom: 6px; }
+  .gnote { font-size: var(--fs-xs); line-height: 1.8; color: var(--soft); text-shadow: none; margin-top: 8px; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .choices button { border-color: var(--dim); color: var(--soft); text-shadow: none; padding: 8px 6px; }
+  .choices button[aria-checked="true"] { border-color: var(--fg); color: var(--fg); text-shadow: var(--glow); background: var(--off); }
+
+  * { scrollbar-width: thin; scrollbar-color: var(--dim) transparent; }
+  @media (hover: hover) {
+    button:hover { border-color: var(--fg); }
+    .nav button:hover, .choices button:hover, .list button:hover, button.quiet:hover { color: var(--fg); }
+  }
+  button:disabled { opacity: .35; cursor: default; }
+  button:disabled:hover { border-color: var(--dim); color: var(--soft); }
+
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes flicker { 0%,100% { opacity: 1; } 92% { opacity: 1; } 93% { opacity: .92; } 94% { opacity: 1; } }
+
+  /* Quem pediu "reduzir movimento" no celular vê tudo parado */
+  @media (prefers-reduced-motion: reduce) {
+    html:not([data-motion="on"]) #card-clock, html:not([data-motion="on"]) .colon, html:not([data-motion="on"]) #sys.off { animation: none; }
+  }
+  /* ...ou quando a pessoa desliga em Ajustes */
+  html[data-motion="off"] #card-clock, html[data-motion="off"] .colon, html[data-motion="off"] #sys.off { animation: none; }
+  html[data-motion="off"] .dial { transition: none; }
+  @media (prefers-reduced-motion: reduce) { html:not([data-motion="on"]) .dial { transition: none; } }
+
+  /* ==========================================================
+     TRADUTOR — só o que é próprio deste app.
+     Fonte, temas, moldura, botões, Ajustes e regras de animação
+     são os mesmos do app de widgets (copiados dele).
+     ========================================================== */
+  :is(button, input, textarea, [tabindex]):focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+  ::placeholder { color: var(--soft); opacity: .7; }
+  #sys, #eng { white-space: nowrap; }
+  .app.editing .crow { display: none; }       /* escrevendo: o botão de baixo some, para dar espaço */
+
+  /* escolha dos idiomas: [ENTRADA] [trocar] [SAÍDA] */
+  .langs { display: flex; gap: 8px; }
+  .lang { flex: 1; min-width: 0; min-height: 56px; padding: 6px 4px;
+          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .lang .code, .choices .lg .code { font-size: 16px; }
+  .lang .name, .choices .lg .name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+                                    font-size: var(--fs-xs); color: var(--soft); text-shadow: none; }
+  .swap { flex: 0 0 52px; min-width: 0; padding: 0; display: grid; place-items: center;
+          border-color: var(--dim); color: var(--soft); text-shadow: none; }
+  .swap svg { display: block; }
+  @media (hover: hover) { .swap:hover { color: var(--fg); } }
+
+  /* caixas de entrada e de saída */
+  .box { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+  .blabel { font-size: var(--fs-xs); color: var(--soft); text-shadow: none; }
+  #src, #dst {
+    flex: 1; min-height: 0; width: 100%; padding: 10px;
+    background: rgba(0,0,0,.25); border: 2px solid var(--dim); border-radius: 8px;
+    font-family: var(--font-read); line-height: 1.5; color: var(--fg); text-shadow: none;
+    font-size: max(16px, var(--fs-read));   /* 16px ou mais: o iPhone não dá zoom ao tocar */
+  }
+  #src { resize: none; caret-color: var(--fg); }
+  #dst { overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #dst:empty::before { content: attr(data-ph); color: var(--soft); opacity: .7; }
+  html[data-theme="paper"] #src, html[data-theme="paper"] #dst { background: rgba(255,255,255,.55); }
+
+  .acts { display: flex; gap: 8px; }
+  .acts button { flex: 1; min-width: 0; padding: 8px 4px; }
+  .acts .go { flex: 1.6; }
+  .msg { min-height: 1.6em; text-align: center; font-size: var(--fs-xs); line-height: 1.6; color: var(--soft); text-shadow: none; }
+
+  /* lista de idiomas */
+  .choices .lg { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+  /* SYS e MOTOR viram botões: toque abre o Diagnóstico (igual ao app de widgets) */
+  .sysbar .sysbtn {
+    min-height: 0; border: 0; background: none; border-radius: 0; font-size: inherit; color: inherit;
+    text-shadow: inherit; text-align: left; padding: 10px 12px; margin: -10px -12px; cursor: pointer;
+  }
+  #eng.sysbtn { text-align: right; }
+  .sysbar .sysbtn:hover { text-decoration: underline; }
+  #eng[data-state="warn"] { color: var(--warn); text-shadow: var(--glow-warn); }
+
+  /* bandeiras em pixel (coloridas em todos os temas; no NOITE ficam mais escuras) */
+  .flag { display: block; flex: none; width: 54px; height: 45px; outline: 2px solid var(--dim); }
+  .flag.sm { width: 36px; height: 30px; }
+  html[data-theme="night"] .flag { filter: brightness(.55) saturate(.7); }
+
+  /* MENU */
+  .menu { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; overflow-y: auto; }
+  .menu button { width: 100%; display: flex; gap: 16px; align-items: center; text-align: left; padding: 14px 12px; border-color: var(--dim); color: var(--fg); }
+  .menu button .mn { color: var(--soft); text-shadow: none; min-width: 16px; }
+  .menu button:hover, .menu button:focus-visible { border-color: var(--fg); background: var(--off); }
+
+  /* MANUAL */
+  .mrule { display: flex; flex-direction: column; gap: 4px; }
+  .mrule b { font-weight: normal; font-size: var(--fs-xs); color: var(--fg); }
+  .mrule p { font-size: var(--fs-xs); line-height: 1.8; color: var(--soft); text-shadow: none; }
+
+  /* DIAGNÓSTICO (mesmas linhas do app de widgets) */
+  .drows { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
+  .drow { display: flex; align-items: baseline; gap: 6px; padding: 4px 6px; font-size: 16px; line-height: 1.5; text-shadow: none; }
+  .drow .dk { white-space: nowrap; color: var(--soft); }
+  .drow .dfill { flex: 1; min-width: 12px; border-bottom: 2px dotted var(--dim); transform: translateY(-4px); }
+  .drow .dv { max-width: 76%; text-align: right; overflow-wrap: anywhere; color: var(--fg); }
+  .drow[data-state="off"] .dv { color: var(--soft); }
+  .drow[data-state="warn"] .dv { color: var(--warn); text-shadow: var(--glow-warn); }
+  .drow.main { background: var(--fg); }
+  .drow.main .dk, .drow.main .dv { color: var(--bg); text-shadow: none; }
+  .drow.main .dfill { border-color: var(--bg); }
+  .drow.main[data-state="warn"] { background: var(--warn); }
+  .dnote { font-size: var(--fs-xs); line-height: 1.8; color: var(--soft); text-shadow: none; }
+
+  /* PACOTES DE IDIOMA */
+  .packs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pk { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; min-width: 0;
+        border-color: var(--dim); color: var(--soft); text-shadow: none; }
+  .pk[aria-pressed="true"] { border-color: var(--fg); background: var(--off); }
+  .pk .pname { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); color: var(--fg); }
+  .pk .pst { font-size: var(--fs-xs); color: var(--soft); }
+  .pk[data-state="ok"] .pst { color: var(--fg); text-shadow: var(--glow); }
+  .pk[data-state="warn"] .pst { color: var(--warn); text-shadow: var(--glow-warn); }
+  .pkdetail { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .pbar { height: 16px; border: 2px solid var(--dim); }
+  .pbar i { display: block; height: 100%; width: 0; background: var(--fg); box-shadow: var(--glow); }
+  .pkact { display: flex; gap: 8px; margin-top: 6px; }
+  .pkact button { flex: 1; }
+  .pkact button:disabled { opacity: .4; }
+</style>
+</head>
+
+<body>
+<main class="app" id="app">
+
+  <header class="sysbar">
+    <button id="sys" type="button" class="sysbtn">SYS.??</button>
+    <button id="eng" type="button" class="sysbtn"></button>
+  </header>
+
+  <div class="cards">
+
+    <!-- TRADUTOR -->
+    <section class="card" id="card-tr" role="region">
+      <div class="langs">
+        <button type="button" class="lang" id="langFrom"><span class="code"></span><span class="name"></span></button>
+        <button type="button" class="swap" id="swap">
+          <svg viewBox="0 0 11 11" width="22" height="22" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="0" y="2" width="9" height="1"/><rect x="8" y="0" width="1" height="5"/><rect x="9" y="1" width="1" height="3"/><rect x="10" y="2" width="1" height="1"/>
+            <rect x="0" y="8" width="1" height="1"/><rect x="1" y="7" width="1" height="3"/><rect x="2" y="6" width="1" height="5"/><rect x="2" y="8" width="9" height="1"/>
+          </svg>
+        </button>
+        <button type="button" class="lang" id="langTo"><span class="code"></span><span class="name"></span></button>
+      </div>
+
+      <div class="box">
+        <label class="blabel" for="src" id="inLabel"></label>
+        <textarea id="src" spellcheck="false" autocomplete="off" autocapitalize="sentences"></textarea>
+      </div>
+
+      <div class="acts">
+        <button type="button" class="quiet" id="clear"></button>
+        <button type="button" class="go" id="go"></button>
+        <button type="button" class="quiet" id="copy"></button>
+      </div>
+
+      <div class="box">
+        <span class="blabel" id="outLabel"></span>
+        <div id="dst" role="region" aria-labelledby="outLabel" aria-live="polite" tabindex="0"></div>
+      </div>
+
+      <p class="msg" id="msg" role="status"></p>
+      <div class="crow"><button id="openMenu" type="button" class="quiet"></button><button id="openSettings" type="button" class="quiet"></button></div>
+    </section>
+
+    <!-- ESCOLHER IDIOMA -->
+    <section class="card" id="card-pick" role="region" hidden>
+      <div class="ntop"><span id="pickHeading"></span><button id="pickBack" type="button" class="quiet backbtn"></button></div>
+      <div class="choices" id="pickGrid" role="radiogroup" aria-labelledby="pickHeading"></div>
+    </section>
+
+    <!-- AJUSTES (abre pelo botão do cartão do tradutor; não fica numa barra de baixo) -->
+    <section class="card" id="card-settings" role="region" hidden>
+      <div class="ntop"><span id="sheading"></span><button id="sBack" type="button" class="quiet backbtn"></button></div>
+      <div class="sbody" id="sbody"></div>
+    </section>
+
+    <!-- MENU: Manual, Pacotes de idioma e Diagnóstico -->
+    <section class="card" id="card-menu" role="region" hidden>
+      <div class="ntop"><span id="mnHeading"></span><button id="mnBack" type="button" class="quiet backbtn"></button></div>
+      <ol class="menu" id="mnList"></ol>
+    </section>
+
+    <!-- MANUAL -->
+    <section class="card" id="card-manual" role="region" hidden>
+      <div class="ntop"><span id="maHeading"></span><button id="maBack" type="button" class="quiet backbtn"></button></div>
+      <div class="sbody" id="maBody"></div>
+    </section>
+
+    <!-- PACOTES DE IDIOMA -->
+    <section class="card" id="card-packs" role="region" hidden>
+      <div class="ntop"><span id="pkHeading"></span><button id="pkBack" type="button" class="quiet backbtn"></button></div>
+      <div class="sbody">
+        <div class="packs" id="pkGrid" role="group"></div>
+        <div class="pkdetail" id="pkDetail" aria-live="polite"></div>
+      </div>
+      <button id="pkRefresh" type="button" class="quiet"></button>
+    </section>
+
+    <!-- DIAGNÓSTICO (abre tocando em SYS ou no motor, no canto de cima) -->
+    <section class="card" id="card-diag" role="region" hidden>
+      <div class="ntop"><span id="dheading"></span><button id="dBack" type="button" class="quiet backbtn"></button></div>
+      <div class="drows" id="drows"></div>
+      <p class="dnote" id="dnote"></p>
+      <button id="dRefresh" type="button" class="quiet"></button>
+    </section>
+
+  </div>
+</main>
+
+<script>
+  /* ==========================================================
+     TEXTOS — todo texto visível fica aqui, por idioma (mesmo jeito do app de widgets).
+     Para traduzir: copie um bloco, mude a chave (ex.: 'es') e traduza.
+     O app escolhe pelo idioma do celular. Teste com ?lang=en
+     Os textos de Ajustes vêm iguais aos do app de widgets.
+     ========================================================== */
+  const APP_SETTINGS = {"pt-BR":{"heading":"AJUSTES","back":"< VOLTAR","theme":"TEMA","themes":{"green":"VERDE","amber":"ÂMBAR","blue":"AZUL","red":"VERMELHO","night":"NOITE","paper":"PAPEL","contrast":"CONTRASTE"},"themeNotes":{"green":"VERDE: O CLÁSSICO DE CRT. BOM PARA USO CURTO. SE CANSAR, TENTE PAPEL OU REDUZA O BRILHO.","amber":"ÂMBAR: TOM QUENTE, MAIS SUAVE QUE O VERDE PARA LER POR MAIS TEMPO.","blue":"AZUL: FRIO E NÍTIDO. EVITE À NOITE: A LUZ AZUL ATRAPALHA O SONO.","red":"VERMELHO: VISUAL DE MONITOR ANTIGO. A LUZ VERMELHA ATRAPALHA MENOS O SONO QUE A AZUL.","night":"NOITE: BRASA ESCURA, SEM BRILHO E SEM ANIMAÇÃO. A MELHOR PARA O ESCURO E ANTES DE DORMIR.","paper":"PAPEL: TEXTO ESCURO EM FUNDO CLARO, SEM BRILHO. O MAIS CONFORTÁVEL PARA LER MUITO DE DIA. NO ESCURO, ENCANDEIA.","contrast":"CONTRASTE: BRANCO PURO NO PRETO, SEM BRILHO E SEM LINHAS. MÁXIMA NITIDEZ PARA QUEM PRECISA LER MELHOR."},"glow":"BRILHO","glowNormal":"NORMAL","glowSoft":"SUAVE","glowNone":"NENHUM","glowNote":"O BRILHO DO CRT CANSA E EMBAÇA O TEXTO. SUAVE REDUZ; NENHUM TIRA O BRILHO E AS LINHAS DA TELA.","font":"LETRA","fontPixel":"PIXEL","fontRead":"LEGÍVEL","fontNote":"LEGÍVEL USA A LETRA COMUM DO APARELHO EM TODO O APP, MAIS FÁCIL PARA TEXTOS LONGOS.","lang":"IDIOMA","auto":"AUTO","motion":"ANIMAÇÕES","motionOn":"LIGADAS","motionOff":"DESLIGADAS","text":"TEXTO","normal":"NORMAL","large":"GRANDE","clock":"RELÓGIO","net":"TESTE DE INTERNET","netOn":"LIGADO","netOff":"DESLIGADO","netNote":"LIGADO: CONSULTA UM SERVIDOR DO GOOGLE A CADA 10S PARA CONFIRMAR A INTERNET. DESLIGADO: USA SÓ A INFORMAÇÃO DO CELULAR.","boot":"ABERTURA","bootOn":"LIGADA","bootOff":"DESLIGADA","side":"NOTAS AO LADO","sideOn":"LIGADAS","sideOff":"DESLIGADAS","sideNote":"SÓ EM TELA GRANDE (COMPUTADOR): MOSTRA AS NOTAS O TEMPO TODO, AO LADO DO CARTÃO.","reset":"RESTAURAR PADRÃO","resetAsk":"CERTEZA?"},"en":{"heading":"SETTINGS","back":"< BACK","theme":"THEME","themes":{"green":"GREEN","amber":"AMBER","blue":"BLUE","red":"RED","night":"NIGHT","paper":"PAPER","contrast":"CONTRAST"},"themeNotes":{"green":"GREEN: THE CLASSIC CRT LOOK. GOOD FOR SHORT USE. IF IT TIRES YOU, TRY PAPER OR LOWER THE GLOW.","amber":"AMBER: WARM TONE, SOFTER THAN GREEN FOR LONGER READING.","blue":"BLUE: COLD AND CRISP. AVOID AT NIGHT: BLUE LIGHT DISTURBS SLEEP.","red":"RED: OLD MONITOR LOOK. RED LIGHT DISTURBS SLEEP LESS THAN BLUE.","night":"NIGHT: DARK EMBER, NO GLOW AND NO ANIMATION. THE BEST FOR THE DARK AND BEFORE BED.","paper":"PAPER: DARK TEXT ON A LIGHT BACKGROUND, NO GLOW. THE MOST COMFORTABLE FOR LONG READING BY DAY. IN THE DARK, IT DAZZLES.","contrast":"CONTRAST: PURE WHITE ON BLACK, NO GLOW AND NO LINES. MAXIMUM SHARPNESS FOR THOSE WHO NEED TO READ BETTER."},"glow":"GLOW","glowNormal":"NORMAL","glowSoft":"SOFT","glowNone":"NONE","glowNote":"CRT GLOW TIRES THE EYES AND BLURS TEXT. SOFT REDUCES IT; NONE REMOVES THE GLOW AND THE SCREEN LINES.","font":"FONT","fontPixel":"PIXEL","fontRead":"READABLE","fontNote":"READABLE USES THE DEVICE'S PLAIN FONT ACROSS THE APP, EASIER FOR LONG TEXT.","lang":"LANGUAGE","auto":"AUTO","motion":"ANIMATION","motionOn":"ON","motionOff":"OFF","text":"TEXT","normal":"NORMAL","large":"LARGE","clock":"CLOCK","net":"INTERNET CHECK","netOn":"ON","netOff":"OFF","netNote":"ON: ASKS A GOOGLE SERVER EVERY 10S TO CONFIRM THE INTERNET. OFF: USES ONLY THE PHONE'S OWN INFO.","boot":"STARTUP","bootOn":"ON","bootOff":"OFF","side":"NOTES BESIDE","sideOn":"ON","sideOff":"OFF","sideNote":"LARGE SCREENS ONLY (COMPUTER): KEEPS THE NOTES VISIBLE NEXT TO THE CARD.","reset":"RESTORE DEFAULTS","resetAsk":"SURE?"}};
+  const I18N = {
+    'pt-BR': {
+      title: 'Tradutor Retrô', aria: 'Tradutor retrô', langName: 'PORTUGUÊS',
+      sys: { unknown: 'SYS.??', ok: 'SYS.OK', off: 'SYS.OFF' },
+      engine: { demo: 'MOTOR DEMO', idle: 'MOTOR NEURAL: AO TOQUE', loading: 'CARREGANDO...', ready: 'MOTOR NEURAL', error: 'MOTOR COM ERRO' },
+      tr: {
+        inLabel: 'ENTRADA', outLabel: 'SAÍDA', inPh: 'Escreva aqui...', outPh: 'A tradução aparece aqui.',
+        go: 'TRADUZIR', clear: 'LIMPAR', copy: 'COPIAR', settingsBtn: 'AJUSTES',
+        swap: 'Trocar os idiomas', fromAria: 'Idioma de entrada', toAria: 'Idioma de saída',
+        pickFrom: 'IDIOMA DE ENTRADA', pickTo: 'IDIOMA DE SAÍDA', back: '< VOLTAR',
+        langs: { pt: 'PORTUGUÊS', en: 'INGLÊS', es: 'ESPANHOL', fr: 'FRANCÊS', de: 'ALEMÃO', it: 'ITALIANO' },
+        empty: 'ESCREVA ALGO PRIMEIRO', demo: 'MOTOR DEMO: SÓ ALGUMAS FRASES PT/EN',
+        copied: 'COPIADO', nocopy: 'NADA PARA COPIAR', copyfail: 'NÃO CONSEGUI COPIAR', fail: 'NÃO CONSEGUI TRADUZIR. TENTE DE NOVO.',
+        loadingModel: 'CARREGANDO MODELO...', translating: 'TRADUZINDO...',
+        errNoEngine: 'MOTOR NÃO ENCONTRADO. ABRA PELO SERVIDOR, NÃO PELO ARQUIVO.', errNoModel: 'SEM MODELO PARA ESTE PAR. BAIXE EM MENU > PACOTES DE IDIOMA', errModel: 'O MODELO NÃO CARREGOU', errEngineStart: 'O MOTOR NÃO INICIOU', reason: 'MOTIVO', whyWorker: 'O ARQUIVO WORKER-RETRO.JS NÃO CARREGOU', whyNoWorker: 'SEM SUPORTE A WORKER', whyTimeout: 'TEMPO ESGOTADO'
+      },
+      menu: { heading: 'MENU', open: 'MENU', back: '< VOLTAR', manual: 'MANUAL', packs: 'PACOTES DE IDIOMA', diag: 'DIAGNÓSTICO', install: 'INSTALAR NA TELA INICIAL', update: 'NOVA VERSÃO: TOQUE PARA ATUALIZAR' },
+      manual: {
+        heading: 'MANUAL', back: '< VOLTAR',
+        now: 'NESTA VERSÃO: O APP PODE SER INSTALADO E ABRE SEM INTERNET. O PACOTE PORTUGUÊS E INGLÊS SE BAIXA E SE APAGA EM MENU > PACOTES DE IDIOMA. OS OUTROS IDIOMAS CHEGAM DEPOIS.',
+        rules: [
+          ['1 INTERNET SÓ PARA BAIXAR', 'PRECISA DE CONEXÃO NA PRIMEIRA ABERTURA E PARA CADA PACOTE DE IDIOMA. DEPOIS, TUDO FUNCIONA SEM INTERNET.'],
+          ['2 NADA BAIXA SOZINHO', 'CADA PACOTE MOSTRA O TAMANHO E SÓ BAIXA QUANDO VOCÊ TOCA. O DOWNLOAD SÓ ANDA COM O APP NA TELA: SE VOCÊ SAIR, ELE PARA, E AO TOCAR EM BAIXAR DE NOVO CONTINUA DE ONDE PAROU.'],
+          ['3 UM PACOTE POR DIREÇÃO', 'CADA DIREÇÃO PESA UNS 31 MB. PORTUGUÊS E INGLÊS, IDA E VOLTA, SÃO UNS 63 MB. PARES SEM INGLÊS PASSAM PELO INGLÊS: DE PARA FR USA DE>EN E EN>FR.'],
+          ['4 APAGAR PEDE DOIS TOQUES', 'O SEGUNDO TOQUE, EM "CERTEZA?", CONFIRMA.'],
+          ['5 SEU TEXTO FICA NO APARELHO', 'DEPOIS DE BAIXADOS OS PACOTES, O APP NÃO CONSULTA NENHUM SERVIDOR.'],
+          ['6 QUALIDADE', 'É UM TRADUTOR PEQUENO E ERRA. NÃO USE PARA TEXTO JURÍDICO OU MÉDICO. O PORTUGUÊS DE SAÍDA, POR ENQUANTO, SAI NO ESTILO DE PORTUGAL.'],
+          ['7 ESTADO E ERROS', 'TOQUE EM SYS, NO CANTO DE CIMA, PARA VER O DIAGNÓSTICO: MOTOR, PACOTES E O MOTIVO DE CADA ERRO.'],
+          ['8 INSTALAR E ATUALIZAR', 'ABRA O APP UMA VEZ COM INTERNET: ELE GUARDA O MOTOR NO APARELHO. DEPOIS, TOQUE EM MENU > INSTALAR (OU, NO CHROME, NOS TRÊS PONTOS > ADICIONAR À TELA INICIAL). VERSÃO NOVA SÓ TROCA QUANDO VOCÊ TOCAR EM NOVA VERSÃO, NO MENU. APAGAR PACOTES NÃO APAGA O APP, E ATUALIZAR NÃO APAGA OS PACOTES.']
+        ],
+        credits: ['CRÉDITOS', 'MOTOR BERGAMOT E MODELOS DO FIREFOX TRANSLATIONS, DA MOZILLA. LICENÇA MPL-2.0.']
+      },
+      diag: {
+        open: 'Abrir diagnóstico', heading: 'DIAGNÓSTICO', back: '< VOLTAR', refresh: 'ATUALIZAR',
+        system: 'SISTEMA', engine: 'MOTOR', packs: 'PACOTES', net: 'INTERNET', addr: 'ENDEREÇO', storage: 'ARMAZENAMENTO', persist: 'PERMANENTE', mode: 'MODO', version: 'VERSÃO', offline: 'USO OFFLINE', offReady: 'PRONTO', offNot: 'AINDA NÃO: ABRA UMA VEZ COM INTERNET',
+        ok: 'OK', on: 'ON', off: 'OFF', err: 'ERRO', warn: 'ATENÇÃO', checking: '...', na: 'N/D', yes: 'SIM', no: 'NÃO',
+        browser: 'NAVEGADOR', installed: 'APP INSTALADO', app: 'APP', server: 'SERVIDOR', fileNote: 'ABERTO COMO ARQUIVO', noReply: 'SEM RESPOSTA',
+        eng: { demo: 'DEMO', absent: 'AUSENTE', error: 'ERRO', ready: 'PRONTO', idle: 'AO TOQUE', filesOk: 'ARQUIVOS OK' },
+        packsSum: '{a} ATIVO(S), {n} NÃO BAIXADO(S)',
+        note: 'SÓ INFORMA. NADA É ENVIADO PARA FORA: AS CHECAGENS SÃO FEITAS NOS ARQUIVOS DO PRÓPRIO APP.'
+      },
+      packs: {
+        heading: 'PACOTES DE IDIOMA', back: '< VOLTAR', refresh: 'ATUALIZAR', base: 'BASE',
+        states: { active: 'ATIVO', none: 'NÃO BAIXADO', partial: 'INCOMPLETO', error: 'ERRO', soon: 'EM BREVE', downloading: 'BAIXANDO', checking: '...' },
+        hint: 'TOQUE EM UM IDIOMA PARA VER OS DETALHES.',
+        baseNote: 'O INGLÊS É A BASE: TODO PACOTE VAI E VOLTA DO INGLÊS.',
+        soonNote: 'ESTE IDIOMA AINDA NÃO TEM PACOTE PUBLICADO.',
+        appNote: 'ESTE PACOTE ESTÁ NA PASTA DO APP E NÃO SE APAGA POR AQUI.',
+        fwd: 'IDA', bwd: 'VOLTA', size: 'TAMANHO', sizeVal: 'UNS {n} MB', origin: 'ORIGEM',
+        origins: { dl: 'BAIXADO', app: 'INCLUÍDO NO APP' },
+        dlSize: 'BAIXAR ({n} MB)', cancel: 'CANCELAR', del: 'APAGAR', sure: 'CERTEZA?', progress: '{a} DE {b} MB',
+        note: 'O DOWNLOAD SÓ ANDA COM O APP NA TELA. SE PARAR, TOQUE EM BAIXAR E ELE CONTINUA DE ONDE PAROU.',
+        why: { file: 'ABERTO COMO ARQUIVO. ABRA PELO SERVIDOR', nofile: 'ARQUIVO NÃO ENCONTRADO: {f}', badreg: 'REGISTRO COM ERRO',
+               noconn: 'SEM CONEXÃO COM O SERVIDOR', srv: 'O SERVIDOR NÃO TEM {f}', nospace: 'SEM ESPAÇO NO APARELHO', corrupt: 'ARQUIVO CORROMPIDO: {f}',
+               badman: 'LISTA DO PACOTE COM ERRO', nostorage: 'ARMAZENAMENTO INDISPONÍVEL NESTE NAVEGADOR', hidden: 'VOCÊ SAIU DA TELA. TOQUE EM BAIXAR PARA CONTINUAR' }
+      },
+      settings: APP_SETTINGS['pt-BR']
+    },
+    'en': {
+      title: 'Retro Translator', aria: 'Retro translator', langName: 'ENGLISH',
+      sys: { unknown: 'SYS.??', ok: 'SYS.OK', off: 'SYS.OFF' },
+      engine: { demo: 'DEMO ENGINE', idle: 'NEURAL ENGINE: ON TAP', loading: 'LOADING...', ready: 'NEURAL ENGINE', error: 'ENGINE ERROR' },
+      tr: {
+        inLabel: 'INPUT', outLabel: 'OUTPUT', inPh: 'Write here...', outPh: 'The translation appears here.',
+        go: 'TRANSLATE', clear: 'CLEAR', copy: 'COPY', settingsBtn: 'SETTINGS',
+        swap: 'Swap languages', fromAria: 'Source language', toAria: 'Target language',
+        pickFrom: 'SOURCE LANGUAGE', pickTo: 'TARGET LANGUAGE', back: '< BACK',
+        langs: { pt: 'PORTUGUESE', en: 'ENGLISH', es: 'SPANISH', fr: 'FRENCH', de: 'GERMAN', it: 'ITALIAN' },
+        empty: 'WRITE SOMETHING FIRST', demo: 'DEMO ENGINE: ONLY A FEW PT/EN PHRASES',
+        copied: 'COPIED', nocopy: 'NOTHING TO COPY', copyfail: 'COULD NOT COPY', fail: 'COULD NOT TRANSLATE. TRY AGAIN.',
+        loadingModel: 'LOADING MODEL...', translating: 'TRANSLATING...',
+        errNoEngine: 'ENGINE NOT FOUND. OPEN VIA A SERVER, NOT THE FILE.', errNoModel: 'NO MODEL FOR THIS PAIR. DOWNLOAD IT IN MENU > LANGUAGE PACKS', errModel: 'THE MODEL DID NOT LOAD', errEngineStart: 'THE ENGINE DID NOT START', reason: 'REASON', whyWorker: 'WORKER-RETRO.JS DID NOT LOAD', whyNoWorker: 'NO WORKER SUPPORT', whyTimeout: 'TIMED OUT'
+      },
+      menu: { heading: 'MENU', open: 'MENU', back: '< BACK', manual: 'MANUAL', packs: 'LANGUAGE PACKS', diag: 'DIAGNOSTICS', install: 'INSTALL ON HOME SCREEN', update: 'NEW VERSION: TAP TO UPDATE' },
+      manual: {
+        heading: 'MANUAL', back: '< BACK',
+        now: 'IN THIS VERSION: THE APP CAN BE INSTALLED AND OPENS WITHOUT INTERNET. THE PORTUGUESE AND ENGLISH PACK IS DOWNLOADED AND DELETED IN MENU > LANGUAGE PACKS. OTHER LANGUAGES COME LATER.',
+        rules: [
+          ['1 INTERNET ONLY TO DOWNLOAD', 'YOU NEED A CONNECTION THE FIRST TIME YOU OPEN THE APP AND FOR EACH LANGUAGE PACK. AFTER THAT, EVERYTHING WORKS OFFLINE.'],
+          ['2 NOTHING DOWNLOADS BY ITSELF', 'EACH PACK SHOWS ITS SIZE AND ONLY DOWNLOADS WHEN YOU TAP. DOWNLOADS ONLY RUN WHILE THE APP IS ON SCREEN: IF YOU LEAVE, IT STOPS, AND TAPPING DOWNLOAD AGAIN RESUMES WHERE IT LEFT OFF.'],
+          ['3 ONE PACK PER DIRECTION', 'EACH DIRECTION IS ABOUT 31 MB. PORTUGUESE AND ENGLISH, BOTH WAYS, ARE ABOUT 63 MB. PAIRS WITHOUT ENGLISH GO THROUGH ENGLISH: DE TO FR USES DE>EN AND EN>FR.'],
+          ['4 DELETING TAKES TWO TAPS', 'THE SECOND TAP, ON "SURE?", CONFIRMS.'],
+          ['5 YOUR TEXT STAYS ON THE DEVICE', 'ONCE THE PACKS ARE DOWNLOADED, THE APP ASKS NO SERVER FOR ANYTHING.'],
+          ['6 QUALITY', 'IT IS A SMALL TRANSLATOR AND IT MAKES MISTAKES. DO NOT USE IT FOR LEGAL OR MEDICAL TEXT. PORTUGUESE OUTPUT, FOR NOW, COMES OUT IN THE STYLE OF PORTUGAL.'],
+          ['7 STATUS AND ERRORS', 'TAP SYS, AT THE TOP, TO SEE THE DIAGNOSTICS: ENGINE, PACKS AND THE REASON FOR EACH ERROR.'],
+          ['8 INSTALL AND UPDATE', 'OPEN THE APP ONCE WITH INTERNET: IT STORES THE ENGINE ON THE DEVICE. THEN TAP MENU > INSTALL (OR, IN CHROME, THE THREE DOTS > ADD TO HOME SCREEN). A NEW VERSION ONLY SWAPS WHEN YOU TAP NEW VERSION IN THE MENU. DELETING PACKS DOES NOT DELETE THE APP, AND UPDATING DOES NOT DELETE THE PACKS.']
+        ],
+        credits: ['CREDITS', 'BERGAMOT ENGINE AND FIREFOX TRANSLATIONS MODELS, BY MOZILLA. LICENSE MPL-2.0.']
+      },
+      diag: {
+        open: 'Open diagnostics', heading: 'DIAGNOSTICS', back: '< BACK', refresh: 'REFRESH',
+        system: 'SYSTEM', engine: 'ENGINE', packs: 'PACKS', net: 'INTERNET', addr: 'ADDRESS', storage: 'STORAGE', persist: 'PERSISTENT', mode: 'MODE', version: 'VERSION', offline: 'OFFLINE USE', offReady: 'READY', offNot: 'NOT YET: OPEN ONCE WITH INTERNET',
+        ok: 'OK', on: 'ON', off: 'OFF', err: 'ERROR', warn: 'WARNING', checking: '...', na: 'N/A', yes: 'YES', no: 'NO',
+        browser: 'BROWSER', installed: 'INSTALLED APP', app: 'APP', server: 'SERVER', fileNote: 'OPENED AS A FILE', noReply: 'NO REPLY',
+        eng: { demo: 'DEMO', absent: 'MISSING', error: 'ERROR', ready: 'READY', idle: 'ON TAP', filesOk: 'FILES OK' },
+        packsSum: '{a} ACTIVE, {n} NOT DOWNLOADED',
+        note: 'INFO ONLY. NOTHING IS SENT OUT: THE CHECKS RUN ON THE APP\'S OWN FILES.'
+      },
+      packs: {
+        heading: 'LANGUAGE PACKS', back: '< BACK', refresh: 'REFRESH', base: 'BASE',
+        states: { active: 'ACTIVE', none: 'NOT DOWNLOADED', partial: 'INCOMPLETE', error: 'ERROR', soon: 'COMING SOON', downloading: 'DOWNLOADING', checking: '...' },
+        hint: 'TAP A LANGUAGE TO SEE THE DETAILS.',
+        baseNote: 'ENGLISH IS THE BASE: EVERY PACK GOES TO AND FROM ENGLISH.',
+        soonNote: 'THIS LANGUAGE HAS NO PUBLISHED PACK YET.',
+        appNote: 'THIS PACK LIVES IN THE APP FOLDER AND CANNOT BE DELETED FROM HERE.',
+        fwd: 'OUT', bwd: 'BACK', size: 'SIZE', sizeVal: 'ABOUT {n} MB', origin: 'SOURCE',
+        origins: { dl: 'DOWNLOADED', app: 'INCLUDED IN THE APP' },
+        dlSize: 'DOWNLOAD ({n} MB)', cancel: 'CANCEL', del: 'DELETE', sure: 'SURE?', progress: '{a} OF {b} MB',
+        note: 'DOWNLOADS ONLY RUN WHILE THE APP IS ON SCREEN. IF IT STOPS, TAP DOWNLOAD AND IT RESUMES WHERE IT LEFT OFF.',
+        why: { file: 'OPENED AS A FILE. OPEN VIA THE SERVER', nofile: 'FILE NOT FOUND: {f}', badreg: 'BAD REGISTRY',
+               noconn: 'NO CONNECTION TO THE SERVER', srv: 'THE SERVER HAS NO {f}', nospace: 'NO SPACE ON THE DEVICE', corrupt: 'CORRUPTED FILE: {f}',
+               badman: 'BAD PACK LIST', nostorage: 'STORAGE UNAVAILABLE IN THIS BROWSER', hidden: 'YOU LEFT THE SCREEN. TAP DOWNLOAD TO CONTINUE' }
+      },
+      settings: APP_SETTINGS['en']
+    }
+  };
+  const store = {            // armazenamento do aparelho (nunca quebra se estiver bloqueado)
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  };
+  const $ = id => document.getElementById(id);
+
+  /* ==========================================================
+     AJUSTES — mesma chave e mesmos valores do app de widgets.
+     Ao gravar, as outras chaves do app (relógio, abertura...) ficam como estão.
+     ========================================================== */
+  const SKEY = 'retro.settings.v1';
+  const DEFAULTS = { theme: 'green', lang: 'auto', motion: 'auto', text: 'normal', glow: 'normal', font: 'pixel' };
+  const ALLOWED = {
+    theme: ['green', 'amber', 'blue', 'red', 'night', 'paper', 'contrast'], lang: ['auto', ...Object.keys(I18N)],
+    motion: ['auto', 'on', 'off'], text: ['normal', 'large'], glow: ['normal', 'soft', 'none'], font: ['pixel', 'read']
+  };
+  const readSaved = () => { try { return JSON.parse(store.get(SKEY) || '{}') || {}; } catch (e) { return {}; } };
+  const settings = (() => {
+    const saved = readSaved(), s = { ...DEFAULTS };
+    for (const k in DEFAULTS) if (ALLOWED[k].includes(saved[k])) s[k] = saved[k];   // ignora valores estranhos
+    return s;
+  })();
+  const saveSettings = () => store.set(SKEY, JSON.stringify({ ...readSaved(), ...settings }));
+  function applyAttrs() {      // tema, animações, brilho, letra e tamanho do texto valem na hora
+    const r = document.documentElement;
+    r.dataset.theme = settings.theme; r.dataset.motion = settings.motion; r.dataset.text = settings.text; r.dataset.glow = settings.glow; r.dataset.font = settings.font;
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.content = getComputedStyle(r).getPropertyValue('--bg').trim() || '#050a05';
+  }
+  applyAttrs();
+
+  function pickLang() {
+    const asked = new URLSearchParams(location.search).get('lang') || (settings.lang !== 'auto' && settings.lang) || navigator.language || 'en';
+    if (I18N[asked]) return asked;
+    const base = asked.split('-')[0].toLowerCase();
+    return Object.keys(I18N).find(k => k.toLowerCase().split('-')[0] === base) || 'en';
+  }
+  const LANG = pickLang(), T = I18N[LANG], R = T.tr;
+
+  /* ==========================================================
+     MOTOR — a parte 1 só finge. A parte 2 troca este objeto pelo motor offline de verdade.
+     ========================================================== */
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+  const PT_EN = [
+    ['ola', 'Hello'], ['bom dia', 'Good morning'], ['boa tarde', 'Good afternoon'], ['boa noite', 'Good night'],
+    ['obrigado', 'Thank you'], ['obrigada', 'Thank you'], ['por favor', 'Please'], ['tudo bem', 'Is everything okay?'],
+    ['onde fica o banheiro', 'Where is the bathroom?'], ['quanto custa', 'How much does it cost?'],
+    ['eu nao entendo', "I don't understand."], ['voce fala ingles', 'Do you speak English?'], ['preciso de ajuda', 'I need help.']
+  ];
+  const DEMO = { 'pt>en': {}, 'en>pt': {} };
+  PT_EN.forEach(([pt, en]) => {
+    DEMO['pt>en'][pt] = en;
+    const k = norm(en);
+    if (!(k in DEMO['en>pt'])) DEMO['en>pt'][k] = pt.charAt(0).toUpperCase() + pt.slice(1);
+  });
+  /* Motor DEMO: só com ?demo=1 (para testar a tela sem o motor). */
+  const DEMO_ON = /[?&]demo=1\b/.test(location.search);
+  const demoEngine = {
+    label: T.engine.demo,
+    state: () => ({ demo: true }),
+    async translate(text, from, to) {
+      const hit = (DEMO[from + '>' + to] || {})[norm(text)];
+      if (hit) return { ok: true, text: hit, display: hit };
+      return { ok: false, text: '', display: '(DEMO ' + from.toUpperCase() + '>' + to.toUpperCase() + ') ' + text, err: 'demo' };
+    }
+  };
+
+  /* Motor neural offline (Bergamot, num Worker). Nada começa sem toque: o worker só nasce
+     no primeiro TRADUZIR e o modelo do par só carrega quando preciso. Erros viram códigos. */
+  const neural = (() => {
+    const WORKER_URL = 'worker-retro.js';
+    let worker = null, ready = null, pairLoaded = '', onStatus = () => {}, booted = false, lastErr = null;
+    const fail = (code, detail) => { const e = new Error(code); e.code = code; e.detail = detail || ''; return e; };
+    function call(msg, replyTag, ms) {
+      return new Promise((resolve, reject) => {
+        const t = setTimeout(() => { cleanup(); reject(fail('timeout')); }, ms);
+        const h = ev => {
+          const d = ev.data;
+          if (d[0] === 'error') { cleanup(); reject(fail(d[1], d[2])); }
+          else if (d[0] === replyTag) { cleanup(); resolve(d[1]); }
+        };
+        const eh = () => { cleanup(); reject(fail('noengine', 'worker')); };
+        function cleanup() { clearTimeout(t); worker.removeEventListener('message', h); worker.removeEventListener('error', eh); }
+        worker.addEventListener('message', h); worker.addEventListener('error', eh);
+        worker.postMessage(msg);
+      });
+    }
+    function boot() {
+      if (ready) return ready;
+      if (location.protocol === 'file:') return (ready = Promise.reject(fail('noengine', 'file')));
+      if (!window.Worker) return (ready = Promise.reject(fail('noengine', 'noworker')));
+      try { worker = new Worker(WORKER_URL); } catch (e) { return (ready = Promise.reject(fail('noengine', 'worker'))); }
+      ready = call(['import'], 'import_reply', 60000).then(k => { booted = true; return k; }).catch(e => { worker = null; ready = null; booted = false; pairLoaded = ''; throw e; });
+      return ready;
+    }
+    return {
+      label: T.engine.idle,
+      onStatus: f => { onStatus = f; },
+      state: () => ({ booted, pair: pairLoaded, err: lastErr }),
+      reset() { if (worker) { try { worker.terminate(); } catch (e) {} } worker = null; ready = null; booted = false; pairLoaded = ''; lastErr = null; },
+      async translate(text, from, to) {
+        try { const r = await doTranslate(text, from, to); lastErr = null; return r; }
+        catch (e) { lastErr = { code: e.code, detail: e.detail }; throw e; }
+      }
+    };
+    async function doTranslate(text, from, to) {
+        onStatus('loading');
+        const keys = await boot();
+        const need = (from !== 'en' && to !== 'en') ? [from + 'en', 'en' + to] : [from + to];
+        if (!need.every(k => keys.includes(k))) throw fail('nomodel');
+        if (pairLoaded !== from + to) {
+          pairLoaded = '';
+          await call(['load_model', from, to], 'load_model_reply', 180000);
+          pairLoaded = from + to;
+        }
+        onStatus('translating');
+        const lines = text.split(/\n+/).map(s => s.trim()).filter(Boolean);
+        const out = await call(['translate', from, to, lines], 'translate_reply', 60000);
+        const joined = out.join('\n');
+        onStatus('ready');
+        if (!joined.trim()) throw fail('translate');
+        return { ok: true, text: joined, display: joined };
+    }
+  })();
+  const APP_VERSION = '0.5.1';
+  const ENGINE = DEMO_ON ? demoEngine : neural;
+
+  /* ==========================================================
+     CASCA — telas: tradutor, escolher idioma, ajustes
+     ========================================================== */
+  const app = $('app'), src = $('src'), dst = $('dst'), msg = $('msg'), goBtn = $('go');
+  let activeId = 'tr', returnTo = 'tr';
+  const origin = {};             // de qual botão cada tela foi aberta (o foco volta para ele)
+  const ON_SHOW = {};            // cada tela pode registrar o que fazer ao abrir
+  function showCard(id) {
+    activeId = id;
+    ['tr', 'pick', 'settings', 'menu', 'manual', 'packs', 'diag'].forEach(c => { $('card-' + c).hidden = c !== id; });
+    if (ON_SHOW[id]) ON_SHOW[id]();
+  }
+  function leave() {             // volta para a tela de onde veio (o Menu, ou o tradutor)
+    const was = activeId, to = returnTo; returnTo = 'tr';
+    showCard(to);
+    const f = origin[was]; if (f) f.focus();
+  }
+  function openOver(id, from, ret) { origin[id] = from; returnTo = ret || 'tr'; showCard(id); }
+
+  /* ---------- internet: só INFORMA. Este app não consulta nenhum servidor para saber (o texto que você escreve fica no aparelho) ---------- */
+  function updateSys() {
+    const on = navigator.onLine !== false;
+    $('sys').textContent = on ? T.sys.ok : T.sys.off;
+    $('sys').classList.toggle('off', !on);
+    $('sys').setAttribute('aria-label', T.diag.open + ': ' + $('sys').textContent);
+  }
+  function engText(t, warn) {
+    $('eng').textContent = t; $('eng').dataset.state = warn ? 'warn' : 'ok';
+    $('eng').setAttribute('aria-label', T.diag.open + ': ' + t);
+  }
+  addEventListener('online', updateSys);
+  addEventListener('offline', updateSys);
+
+  /* ---------- idiomas ---------- */
+  const LANGS = ['pt', 'en', 'es', 'fr', 'de', 'it'], PKEY = 'retro.tradutor.pair.v1';
+  let from = 'pt', to = 'en', outRaw = '';   // outRaw: última tradução de verdade (COPIAR e trocar usam)
+  (() => { try { const o = JSON.parse(store.get(PKEY) || 'null'); if (o && LANGS.includes(o.from) && LANGS.includes(o.to) && o.from !== o.to) { from = o.from; to = o.to; } } catch (e) {} })();
+  function setOut(display, raw) { dst.textContent = display || ''; outRaw = raw || ''; }
+  function renderLangs() {
+    [['langFrom', from, R.fromAria], ['langTo', to, R.toAria]].forEach(([id, code, aria]) => {
+      const b = $(id);
+      b.querySelector('.code').textContent = code.toUpperCase();
+      b.querySelector('.name').textContent = R.langs[code];
+      b.setAttribute('aria-label', aria + ': ' + R.langs[code]);
+    });
+    src.lang = from; dst.lang = to;   // o teclado e o corretor do aparelho acompanham o idioma
+  }
+  function langsChanged() { store.set(PKEY, JSON.stringify({ from, to })); renderLangs(); setOut('', ''); }
+  $('swap').onclick = () => {
+    const t = from; from = to; to = t;
+    const carry = outRaw;           // a saída vira a nova entrada
+    langsChanged();
+    if (carry) src.value = carry;
+  };
+
+  let side = 'from';
+  const grid = $('pickGrid');
+  function openPicker(s, btn) {
+    side = s; $('pickHeading').textContent = s === 'from' ? R.pickFrom : R.pickTo;
+    grid.textContent = '';
+    LANGS.forEach(code => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'lg'; b.setAttribute('role', 'radio'); b.dataset.code = code;
+      b.setAttribute('aria-checked', String(code === (s === 'from' ? from : to)));
+      const c = document.createElement('span'); c.className = 'code'; c.textContent = code.toUpperCase();
+      const n = document.createElement('span'); n.className = 'name'; n.textContent = R.langs[code];
+      b.append(flag(code, 'sm'), c, n); grid.appendChild(b);
+    });
+    openOver('pick', btn);
+    const cur = grid.querySelector('[aria-checked="true"]'); if (cur) cur.focus();
+  }
+  $('langFrom').onclick = () => openPicker('from', $('langFrom'));
+  $('langTo').onclick = () => openPicker('to', $('langTo'));
+  $('pickBack').onclick = leave;
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('button[data-code]'); if (!b) return;
+    const code = b.dataset.code;
+    if (code !== (side === 'from' ? from : to)) {
+      if (side === 'from') { if (code === to) to = from; from = code; }
+      else                 { if (code === from) from = to; to = code; }
+      langsChanged();
+    }
+    leave();
+  });
+
+  /* ---------- mensagem curta (some sozinha) ---------- */
+  let msgTimer;
+  function say(text, ms) {
+    msg.textContent = '> ' + text + '_';
+    clearTimeout(msgTimer); msgTimer = setTimeout(() => { msg.textContent = ''; }, ms || 3500);
+  }
+  /* erro do motor em palavras: o que falhou + o motivo (o motivo vem do próprio motor) */
+  function errReason(e) {
+    const d = String((e && e.detail) || '');
+    if (e && e.code === 'timeout') return R.whyTimeout;
+    if (d === 'worker') return R.whyWorker;
+    if (d === 'noworker') return R.whyNoWorker;
+    if (d === 'file') return '';
+    return d.toUpperCase().slice(0, 90);
+  }
+  function errBase(e) {
+    const code = e && e.code;
+    if (code === 'noengine') return e.detail === 'file' ? R.errNoEngine : R.errEngineStart;
+    if (code === 'nomodel') return R.errNoModel;
+    if (code === 'model' || code === 'timeout' || code === 'noregistry') return R.errModel;
+    return R.fail;
+  }
+  function errText(e) { const why = errReason(e), base = errBase(e); return base + (why ? (/[.!?]$/.test(base) ? ' ' : '. ') + R.reason + ': ' + why : ''); }
+
+  /* ---------- traduzir, limpar, copiar ---------- */
+  let busy = false;
+  async function run() {
+    if (busy) return;
+    const text = src.value.trim();
+    if (!text) { say(R.empty); src.focus(); return; }
+    busy = true; goBtn.disabled = true;
+    const setEng = k => engText(T.engine[k] || ENGINE.label, k === 'error');
+    if (ENGINE.onStatus) ENGINE.onStatus(k => {
+      setEng(k === 'translating' ? 'loading' : k);
+      msg.textContent = '> ' + (k === 'loading' ? R.loadingModel : k === 'translating' ? R.translating : '') + (k === 'ready' ? '' : '_');
+      clearTimeout(msgTimer);
+    });
+    try {
+      const r = await ENGINE.translate(text, from, to);
+      setOut(r.display, r.ok ? r.text : '');
+      if (r.ok) { msg.textContent = ''; setEng('ready'); } else say(R.demo);
+    } catch (e) {
+      setOut('', ''); setEng('error');
+      say(errText(e), 14000);
+    }
+    finally { busy = false; goBtn.disabled = false; }
+  }
+  goBtn.onclick = run;
+  src.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(); } });
+  $('clear').onclick = () => { src.value = ''; setOut('', ''); src.focus(); };
+  async function copyOut() {
+    if (!outRaw) { say(R.nocopy); return; }
+    try { await navigator.clipboard.writeText(outRaw); say(R.copied); }
+    catch (e) {
+      try {
+        const ta = document.createElement('textarea'); ta.value = outRaw; ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand('copy'); ta.remove(); say(ok ? R.copied : R.copyfail);
+      } catch (e2) { say(R.copyfail); }
+    }
+  }
+  $('copy').onclick = copyOut;
+
+  /* escrevendo: o botão de baixo some (com um atraso, para a tela não pular na hora do toque) */
+  let blurTimer;
+  src.addEventListener('focus', () => { clearTimeout(blurTimer); app.classList.add('editing'); });
+  src.addEventListener('blur', () => { blurTimer = setTimeout(() => app.classList.remove('editing'), 250); });
+
+  /* ==========================================================
+     AJUSTES — cada linha é uma escolha; vale na hora e fica guardada no aparelho.
+     ========================================================== */
+  const settingsCard = (() => {
+    const S = T.settings;
+    const groups = [
+      { key: 'theme', label: S.theme, options: ['green', 'amber', 'blue', 'red', 'night', 'paper', 'contrast'].map(k => [k, S.themes[k]]) },
+      { key: 'glow', label: S.glow, options: [['normal', S.glowNormal], ['soft', S.glowSoft], ['none', S.glowNone]], note: S.glowNote },
+      { key: 'font', label: S.font, options: [['pixel', S.fontPixel], ['read', S.fontRead]], note: S.fontNote },
+      { key: 'lang', label: S.lang, options: [['auto', S.auto], ...Object.keys(I18N).map(k => [k, I18N[k].langName])] },
+      { key: 'motion', label: S.motion, options: [['auto', S.auto], ['on', S.motionOn], ['off', S.motionOff]] },
+      { key: 'text', label: S.text, options: [['normal', S.normal], ['large', S.large]] }
+    ];
+    const body = $('sbody'); let themeNote = null;
+    groups.forEach(g => {
+      const wrap = document.createElement('div');
+      const lab = document.createElement('span'); lab.className = 'glabel'; lab.id = 'g-' + g.key; lab.textContent = g.label;
+      const row = document.createElement('div'); row.className = 'choices'; row.setAttribute('role', 'radiogroup'); row.setAttribute('aria-labelledby', lab.id);
+      g.options.forEach(([val, text]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio');
+        b.dataset.key = g.key; b.dataset.val = val; b.textContent = text;
+        b.onclick = () => choose(g.key, val);
+        row.appendChild(b);
+      });
+      wrap.append(lab, row);
+      if (g.note) { const n = document.createElement('p'); n.className = 'gnote'; n.textContent = g.note; wrap.appendChild(n); }
+      if (g.key === 'theme') { themeNote = document.createElement('p'); themeNote.className = 'gnote'; themeNote.setAttribute('aria-live', 'polite'); wrap.appendChild(themeNote); }
+      body.appendChild(wrap);
+    });
+    const reset = document.createElement('button'); reset.type = 'button'; reset.className = 'quiet'; reset.id = 'resetBtn';
+    body.appendChild(reset);
+
+    function reloadClean() {   // recarrega sem o ?lang= do endereço, para o idioma escolhido valer
+      const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.toString());
+    }
+    function refresh() {
+      body.querySelectorAll('.choices button').forEach(b => { b.setAttribute('aria-checked', settings[b.dataset.key] === b.dataset.val); });
+      if (themeNote) themeNote.textContent = S.themeNotes[settings.theme] || '';
+    }
+    function choose(key, val) {
+      if (settings[key] === val) return;
+      settings[key] = val; saveSettings(); applyAttrs(); refresh();
+      if (key === 'lang') reloadClean();
+    }
+    let askTimer = null;
+    function resetAsk() { clearTimeout(askTimer); reset.textContent = S.reset; reset.className = 'quiet'; }
+    reset.onclick = () => {
+      if (reset.className === 'ask') {
+        const langChanged = settings.lang !== DEFAULTS.lang;
+        Object.assign(settings, DEFAULTS); saveSettings(); applyAttrs(); refresh(); resetAsk();
+        if (langChanged) reloadClean();
+      } else { reset.textContent = S.resetAsk; reset.className = 'ask'; askTimer = setTimeout(resetAsk, 3000); }
+    };
+    $('sheading').textContent = S.heading; $('sBack').textContent = S.back;
+    $('card-settings').setAttribute('aria-label', S.heading);
+    $('sBack').onclick = leave;
+    resetAsk(); refresh();
+    return { onShow() { refresh(); resetAsk(); } };
+  })();
+  $('openSettings').onclick = () => { openOver('settings', $('openSettings')); settingsCard.onShow(); };
+
+  /* Esc sai de Ajustes e da lista de idiomas */
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && activeId !== 'tr') leave(); });
+
+  /* ==========================================================
+     BANDEIRAS — pixel art 18x15, desenhadas aqui (sem imagens, funcionam offline).
+     Português = Portugal e inglês = EUA, por enquanto.
+     ========================================================== */
+  const FLAG_OF = { pt: 'pt', en: 'us', es: 'es', fr: 'fr', de: 'de', it: 'it' };
+  const FLAG_RECTS = (() => {
+    const W = '#ffffff';
+    const us = [[W, 0, 0, 18, 15]];
+    for (let i = 0; i < 15; i += 2) us.push(['#b31942', 0, i, 18, 1]);
+    us.push(['#0a3161', 0, 0, 8, 8]);
+    [[1, 1], [3, 1], [5, 1], [2, 3], [4, 3], [6, 3], [1, 5], [3, 5], [5, 5]].forEach(([x, y]) => us.push([W, x, y, 1, 1]));
+    return {
+      pt: [['#046a38', 0, 0, 7, 15], ['#da291c', 7, 0, 11, 15],
+           ['#ffe000', 5, 4, 4, 1], ['#ffe000', 4, 5, 6, 1], ['#ffe000', 4, 6, 6, 2], ['#ffe000', 4, 8, 6, 1], ['#ffe000', 5, 9, 4, 1],
+           [W, 6, 5, 2, 4], ['#da291c', 6, 6, 2, 2]],
+      us,
+      es: [['#c60b1e', 0, 0, 18, 4], ['#ffc400', 0, 4, 18, 7], ['#c60b1e', 0, 11, 18, 4], ['#ad1519', 4, 6, 2, 3]],
+      fr: [['#0055a4', 0, 0, 6, 15], [W, 6, 0, 6, 15], ['#ef4135', 12, 0, 6, 15]],
+      de: [['#000000', 0, 0, 18, 5], ['#dd0000', 0, 5, 18, 5], ['#ffce00', 0, 10, 18, 5]],
+      it: [['#009246', 0, 0, 6, 15], [W, 6, 0, 6, 15], ['#ce2b37', 12, 0, 6, 15]]
+    };
+  })();
+  function flag(code, cls) {
+    const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg');
+    s.setAttribute('viewBox', '0 0 18 15'); s.setAttribute('shape-rendering', 'crispEdges');
+    s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', 'flag' + (cls ? ' ' + cls : ''));
+    (FLAG_RECTS[FLAG_OF[code]] || []).forEach(([c, x, y, w, h]) => {
+      const r = document.createElementNS(NS, 'rect');
+      r.setAttribute('fill', c); r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', h);
+      s.appendChild(r);
+    });
+    return s;
+  }
+
+  /* ==========================================================
+     CHECAGENS — só olham os arquivos do próprio app (nada vai para fora).
+     reachable: pede o arquivo, lê só o cabeçalho da resposta e cancela. '' = existe.
+     ========================================================== */
+  async function reachable(url) {
+    const c = new AbortController(), to = setTimeout(() => c.abort(), 8000);
+    try {
+      const r = await fetch(url, { cache: 'no-store', signal: c.signal });
+      c.abort();
+      return r.ok ? '' : 'HTTP ' + r.status;
+    } catch (e) { return T.diag.noReply; }
+    finally { clearTimeout(to); }
+  }
+  const ENGINE_FILES = ['worker-retro.js', 'bergamot-translator-worker.js', 'bergamot-translator-worker.wasm'];
+  const PACK_MB = 63;   // um idioma = ida + volta (~31,5 MB cada)
+
+  async function engineStatus() {
+    const E = T.diag.eng, st = ENGINE.state ? ENGINE.state() : {};
+    if (st.demo) return [E.demo, 'off'];
+    if (location.protocol === 'file:') return [E.absent + ': ' + T.diag.fileNote, 'warn'];
+    for (const f of ENGINE_FILES) {
+      const bad = await reachable('./' + f);
+      if (bad) return [E.absent + ': ' + f.toUpperCase() + ' (' + bad + ')', 'warn'];
+    }
+    if (st.err) return [E.error + ': ' + errText(st.err), 'warn'];
+    if (st.booted) return [E.ready + (st.pair ? ' (' + st.pair.toUpperCase() + ')' : ''), 'ok'];
+    return [E.idle + ' (' + E.filesOk + ')', 'ok'];
+  }
+
+  /* ==========================================================
+     PACOTES DE IDIOMA — baixar (por pedaços, com retomada), cancelar e apagar.
+     Os pedaços ficam no Cache API do navegador; o worker junta eles na hora de carregar o modelo.
+     Nada baixa sozinho: só com toque, e só enquanto o app está na tela.
+     ========================================================== */
+  const PACK_CACHE = 'retro-tradutor-packs-v1', PACK_ORIGIN = 'https://packs.retro.invalid/', PACK_BASE = './packs/';
+  const AVAILABLE = ['pt'];            // idiomas que já têm pacote publicado
+  const MB = 1048576;
+  const pairsOf = L => [L + 'en', 'en' + L];
+
+  const packStore = (() => {
+    const cacheOk = () => typeof caches !== 'undefined' && location.protocol !== 'file:';
+    const E = (code, extra) => Object.assign(new Error(code), { code, extra: extra || '' });
+    const hex = buf => Array.prototype.map.call(new Uint8Array(buf), b => ('0' + b.toString(16)).slice(-2)).join('');
+
+    async function inspect() {          // quais pares estão completos e quais pela metade
+      const out = { full: {}, partial: new Set() };
+      if (!cacheOk()) return out;
+      const c = await caches.open(PACK_CACHE), keys = await c.keys();
+      const have = new Set(keys.map(k => k.url));
+      for (const k of keys) {
+        if (!k.url.startsWith(PACK_ORIGIN)) continue;
+        const pair = k.url.slice(PACK_ORIGIN.length).split('/')[0];
+        if (!k.url.endsWith('/pack.json')) { out.partial.add(pair); continue; }
+        try {
+          const man = await (await c.match(k)).json();
+          const ok = man && man.v === 1 && man.pair === pair &&
+            Object.values(man.files).every(f => f.parts.every(p => have.has(PACK_ORIGIN + pair + '/' + p.name)));
+          if (ok) out.full[pair] = man; else out.partial.add(pair);
+        } catch (e) { out.partial.add(pair); }
+      }
+      Object.keys(out.full).forEach(p => out.partial.delete(p));
+      return out;
+    }
+    async function purge(pair) {        // o manifesto sai primeiro: o pacote deixa de contar na hora
+      if (!cacheOk()) return;
+      const c = await caches.open(PACK_CACHE), base = PACK_ORIGIN + pair + '/';
+      await c.delete(base + 'pack.json');
+      for (const k of await c.keys()) if (k.url.startsWith(base)) await c.delete(k);
+    }
+    async function fetchManifest(pair, signal) {
+      let r;
+      try { r = await fetch(PACK_BASE + pair + '/pack.json', { cache: 'no-store', signal }); }
+      catch (e) { if (signal.aborted) throw e; throw E('noconn'); }
+      if (!r.ok) throw E('srv', 'pack.json (HTTP ' + r.status + ')');
+      let man; try { man = await r.json(); } catch (e) { throw E('badman'); }
+      if (!man || man.v !== 1 || man.pair !== pair || !man.files || !man.files.model || !man.files.lex || !man.files.vocab) throw E('badman');
+      return man;
+    }
+    async function getPart(pair, part, signal, onBytes) {
+      let r;
+      try { r = await fetch(PACK_BASE + pair + '/' + part.name, { signal }); }
+      catch (e) { if (signal.aborted) throw e; throw E('noconn'); }
+      if (!r.ok) throw E('srv', part.name + ' (HTTP ' + r.status + ')');
+      const buf = new Uint8Array(part.size); let n = 0;
+      try {
+        if (r.body && r.body.getReader) {
+          const rd = r.body.getReader();
+          for (;;) {
+            const { done, value } = await rd.read(); if (done) break;
+            if (n + value.length > part.size) throw E('corrupt', part.name);
+            buf.set(value, n); n += value.length; onBytes(value.length);
+          }
+        } else {
+          const all = new Uint8Array(await r.arrayBuffer());
+          if (all.length > part.size) throw E('corrupt', part.name);
+          buf.set(all); n = all.length; onBytes(n);
+        }
+      } catch (e) { if (signal.aborted || e.code) throw e; throw E('noconn'); }
+      if (n !== part.size) throw E('corrupt', part.name);
+      if (window.crypto && crypto.subtle && part.sha) {
+        if (hex(await crypto.subtle.digest('SHA-256', buf)) !== part.sha) throw E('corrupt', part.name);
+      }
+      return buf;
+    }
+    async function download(L, signal, onProg) {
+      if (!cacheOk()) throw E(location.protocol === 'file:' ? 'file' : 'nostorage');
+      const mans = [];
+      for (const p of pairsOf(L)) mans.push(await fetchManifest(p, signal));
+      const c = await caches.open(PACK_CACHE);
+      const todo = []; let got = 0, total = 0;
+      for (const man of mans) for (const f of Object.values(man.files)) for (const part of f.parts) {
+        const url = PACK_ORIGIN + man.pair + '/' + part.name;
+        total += part.size;
+        const hit = await c.match(url);
+        if (hit && Number(hit.headers.get('content-length')) === part.size) got += part.size;
+        else todo.push({ pair: man.pair, part, url });
+      }
+      const need = todo.reduce((a, t) => a + t.part.size, 0);
+      try {
+        const est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null;
+        if (est && est.quota && est.quota - (est.usage || 0) < need * 1.05 + 5 * MB) throw E('nospace');
+      } catch (e) { if (e.code) throw e; }
+      onProg(got, total);
+      for (const t of todo) {
+        const buf = await getPart(t.pair, t.part, signal, n => { got += n; onProg(Math.min(got, total), total); });
+        try { await c.put(t.url, new Response(buf, { headers: { 'Content-Length': String(buf.length), 'Content-Type': 'application/octet-stream' } })); }
+        catch (e) { throw E(e && e.name === 'QuotaExceededError' ? 'nospace' : 'nostorage'); }
+      }
+      // o manifesto vai por último: só então o pacote conta como instalado
+      for (const man of mans) {
+        try { await c.put(PACK_ORIGIN + man.pair + '/pack.json', new Response(JSON.stringify(man), { headers: { 'Content-Type': 'application/json' } })); }
+        catch (e) { throw E('nostorage'); }
+      }
+      try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
+    }
+    return { inspect, purge, download, cacheOk };
+  })();
+
+  const packsCard = (() => {
+    const P = T.packs;
+    let scanP = null, data = null, sel = '', current = null, armed = false, armTimer = 0;
+    const dl = {};                       // dl[L] = { s: 'downloading' | 'error', got, total, why }
+
+    async function loadRegistry() {      // pasta models/ é opcional (modo desenvolvedor)
+      if (location.protocol === 'file:') return {};
+      try {
+        const r = await fetch('./models/registry.json', { cache: 'no-store' });
+        return r.ok ? { reg: await r.json() } : {};
+      } catch (e) { return {}; }
+    }
+    async function pairState(pair, reg) {
+      for (const k of ['model', 'lex', 'vocab']) {
+        const f = reg[pair][k] && reg[pair][k].name;
+        if (!f) return { s: 'error', why: P.why.badreg };
+        const bad = await reachable('./models/' + pair + '/' + f);
+        if (bad) return { s: 'error', why: P.why.nofile.replace('{f}', f) + ' (' + bad + ')' };
+      }
+      return { s: 'active' };
+    }
+    const combine = dirs => dirs.some(d => d.s === 'error') ? 'error'
+      : dirs.every(d => d.s === 'active') ? 'active' : dirs.every(d => d.s === 'none') ? 'none' : 'partial';
+    const whyOf = e => {
+      const f = e && e.extra || '';
+      switch (e && e.code) {
+        case 'noconn': return P.why.noconn;
+        case 'srv': return P.why.srv.replace('{f}', f);
+        case 'nospace': return P.why.nospace;
+        case 'corrupt': return P.why.corrupt.replace('{f}', f);
+        case 'badman': return P.why.badman;
+        case 'nostorage': return P.why.nostorage;
+        case 'file': return P.why.file;
+        default: return String((e && e.message) || '?').toUpperCase().slice(0, 70);
+      }
+    };
+
+    function scan(force) {
+      if (scanP && !force) return scanP;
+      data = null; render();
+      scanP = (async () => {
+        const out = { regErr: '', langs: {} };
+        let ins = { full: {}, partial: new Set() };
+        try { ins = await packStore.inspect(); } catch (e) { out.regErr = P.why.nostorage; }
+        const { reg } = await loadRegistry();
+        for (const L of LANGS) {
+          if (L === 'en') { out.langs.en = { s: 'base', dirs: [] }; continue; }
+          if (!AVAILABLE.includes(L)) { out.langs[L] = { s: 'soon', dirs: [] }; continue; }
+          const dirs = [];
+          for (const [name, pair] of [['fwd', L + 'en'], ['bwd', 'en' + L]]) {
+            let st;
+            if (ins.full[pair]) st = { s: 'active', origin: 'dl' };
+            else if (reg && reg[pair]) { st = await pairState(pair, reg); if (st.s === 'active') st.origin = 'app'; }
+            else if (ins.partial.has(pair)) st = { s: 'partial' };
+            else st = { s: 'none' };
+            dirs.push({ name, pair, ...st });
+          }
+          const info = { s: combine(dirs), dirs, origin: dirs.some(d => d.origin === 'dl') ? 'dl' : 'app', why: '' };
+          if (info.s === 'error') info.why = (dirs.find(d => d.why) || {}).why || '';
+          if (dl[L]) { info.s = dl[L].s; info.why = dl[L].why || ''; }
+          out.langs[L] = info;
+        }
+        data = out; render(); return out;
+      })();
+      return scanP;
+    }
+
+    const stateOf = L => dl[L] ? dl[L].s : (data && data.langs[L] ? data.langs[L].s : 'checking');
+    const pct = L => dl[L] && dl[L].total ? Math.min(100, Math.floor(dl[L].got * 100 / dl[L].total)) : 0;
+    const stText = L => { const s = stateOf(L); return s === 'base' ? P.base : s === 'downloading' ? P.states.downloading + ' ' + pct(L) + '%' : (P.states[s] || P.states.checking); };
+    const stKind = s => s === 'active' ? 'ok' : (s === 'error' || s === 'partial') ? 'warn' : 'off';
+    function row(label, value, state) {
+      const r = document.createElement('div'); r.className = 'drow'; r.dataset.state = state || 'off';
+      const k = document.createElement('span'); k.className = 'dk'; k.textContent = label;
+      const f = document.createElement('span'); f.className = 'dfill';
+      const v = document.createElement('span'); v.className = 'dv'; v.textContent = value;
+      r.append(k, f, v); return r;
+    }
+    const mbText = n => String(Math.round(n / MB));
+    function paint() {                   // só o andamento: não refaz a tela (o foco fica onde está)
+      const L = current && current.L; if (!L) return;
+      const t = document.querySelector('#pkGrid [data-code="' + L + '"] .pst'); if (t) t.textContent = stText(L);
+      const bar = $('pkBar'), pr = $('pkProg');
+      if (bar && dl[L]) bar.style.width = pct(L) + '%';
+      if (pr && dl[L]) pr.querySelector('.dv').textContent = P.progress.replace('{a}', mbText(dl[L].got)).replace('{b}', mbText(dl[L].total));
+    }
+    function render() {
+      const grid = $('pkGrid'); grid.textContent = '';
+      LANGS.forEach(L => {
+        const s = stateOf(L);
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'pk'; b.dataset.state = stKind(s);
+        b.dataset.code = L; b.setAttribute('aria-pressed', String(sel === L));
+        const n = document.createElement('span'); n.className = 'pname'; n.textContent = R.langs[L];
+        const st = document.createElement('span'); st.className = 'pst'; st.textContent = stText(L);
+        b.setAttribute('aria-label', R.langs[L] + ': ' + stText(L));
+        b.append(flag(L), n, st); grid.appendChild(b);
+      });
+      const det = $('pkDetail'), hadFocus = det.contains(document.activeElement);
+      det.textContent = '';
+      const note = t => { const p = document.createElement('p'); p.className = 'dnote'; p.textContent = t; return p; };
+      const btn = (id, text, onclick, dis) => { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.textContent = text; b.onclick = onclick; if (dis) b.disabled = true; return b; };
+      if (!sel) { det.appendChild(note(P.hint)); return; }
+      if (sel === 'en') { det.appendChild(note(P.baseNote)); return; }
+      const s = stateOf(sel), info = data && data.langs[sel];
+      if (s === 'soon') { det.appendChild(note(P.soonNote)); return; }
+      if (s === 'checking') { det.appendChild(note(P.states.checking)); return; }
+      if (s === 'downloading') {
+        const bar = document.createElement('div'); bar.className = 'pbar'; bar.setAttribute('role', 'progressbar');
+        const fill = document.createElement('i'); fill.id = 'pkBar'; fill.style.width = pct(sel) + '%'; bar.appendChild(fill);
+        const pr = row(P.states.downloading, P.progress.replace('{a}', mbText(dl[sel].got)).replace('{b}', mbText(dl[sel].total)), 'ok'); pr.id = 'pkProg';
+        det.append(bar, pr);
+      } else if (info) {
+        info.dirs.forEach(d => {
+          const lab = (d.name === 'fwd' ? P.fwd : P.bwd) + ' ' + (d.name === 'fwd' ? sel.toUpperCase() + '>EN' : 'EN>' + sel.toUpperCase());
+          det.appendChild(row(lab, P.states[d.s] + (d.why ? ': ' + d.why : ''), stKind(d.s)));
+        });
+        if (s === 'active') det.appendChild(row(P.origin, P.origins[info.origin], 'off'));
+        if (s === 'error' && info.why) det.appendChild(row(P.states.error, info.why, 'warn'));
+      }
+      det.appendChild(row(P.size, P.sizeVal.replace('{n}', String(PACK_MB)), 'off'));
+      const act = document.createElement('div'); act.className = 'pkact';
+      if (s === 'downloading') act.appendChild(btn('pkAct', P.cancel, () => cancelDownload()));
+      else if (s === 'active' && info.origin === 'dl') act.appendChild(btn('pkAct', armed ? P.sure : P.del, () => onDelete()));
+      else if (s === 'active') det.appendChild(note(P.appNote));
+      else act.appendChild(btn('pkAct', P.dlSize.replace('{n}', String(PACK_MB)), () => startDownload(sel), !!current));
+      if (act.firstChild) det.appendChild(act);
+      det.appendChild(note(P.note));
+      if (hadFocus) { const f = $('pkAct') || grid.querySelector('[aria-pressed="true"]'); if (f) f.focus(); }
+    }
+
+    async function startDownload(L) {
+      if (current) return;
+      const ctl = new AbortController(); current = { L, ctl, reason: '' };
+      dl[L] = { s: 'downloading', got: 0, total: PACK_MB * MB };
+      render();
+      try {
+        await packStore.download(L, ctl.signal, (g, t) => { dl[L].got = g; dl[L].total = t; paint(); });
+        delete dl[L];
+        if (ENGINE.reset) ENGINE.reset();           // o worker precisa ler a lista nova de pacotes
+      } catch (e) {
+        const reason = ctl.signal.aborted ? current.reason : '';
+        if (reason === 'cancel') { for (const p of pairsOf(L)) { try { await packStore.purge(p); } catch (x) {} } delete dl[L]; }
+        else if (reason === 'hidden') dl[L] = { s: 'error', why: P.why.hidden };
+        else dl[L] = { s: 'error', why: whyOf(e) };
+      } finally { current = null; }
+      await scan(true);
+    }
+    function cancelDownload() { if (current && !current.reason) { current.reason = 'cancel'; current.ctl.abort(); } }
+    // fora da tela, o download para (os pedaços já baixados ficam e o próximo toque continua)
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && current && !current.reason) { current.reason = 'hidden'; current.ctl.abort(); }
+    });
+    function disarm() { armed = false; clearTimeout(armTimer); }
+    async function onDelete() {
+      if (!armed) {
+        armed = true; render();
+        armTimer = setTimeout(() => { armed = false; render(); }, 3000);
+        return;
+      }
+      disarm();
+      const L = sel;
+      for (const p of pairsOf(L)) { try { await packStore.purge(p); } catch (e) {} }
+      if (ENGINE.reset) ENGINE.reset();
+      await scan(true);
+    }
+
+    $('pkGrid').addEventListener('click', e => {
+      const b = e.target.closest('button[data-code]'); if (!b) return;
+      disarm(); sel = b.dataset.code; render();
+      const again = $('pkGrid').querySelector('[data-code="' + sel + '"]'); if (again) again.focus();
+    });
+    $('pkHeading').textContent = P.heading; $('pkBack').textContent = P.back; $('pkRefresh').textContent = P.refresh;
+    $('card-packs').setAttribute('aria-label', P.heading);
+    $('pkBack').onclick = () => { disarm(); leave(); }; $('pkRefresh').onclick = () => scan(true);
+    ON_SHOW.packs = () => { disarm(); scan(true); };
+    return { scan };
+  })();
+
+  /* ==========================================================
+     DIAGNÓSTICO — mesmas linhas do app de widgets; só informa.
+     ========================================================== */
+  const diagCard = (() => {
+    const D = T.diag;
+    const defs = [['system', D.system, true], ['engine', D.engine], ['packs', D.packs], ['net', D.net], ['addr', D.addr],
+                  ['storage', D.storage], ['persist', D.persist], ['offline', D.offline], ['mode', D.mode], ['version', D.version]];
+    const els = {};
+    defs.forEach(([key, label, main]) => {
+      const row = document.createElement('div'); row.className = 'drow' + (main ? ' main' : ''); row.dataset.state = 'off';
+      const k = document.createElement('span'); k.className = 'dk'; k.textContent = label;
+      const f = document.createElement('span'); f.className = 'dfill';
+      const v = document.createElement('span'); v.className = 'dv'; v.textContent = D.checking;
+      row.append(k, f, v); $('drows').appendChild(row); els[key] = { row, v };
+    });
+    let runId = 0;
+    async function run() {
+      const id = ++runId, states = {};
+      const put = (key, text, state) => {
+        if (id !== runId) return;                      // uma verificação mais nova já começou
+        states[key] = state;
+        els[key].v.textContent = (state === 'warn' ? '! ' : '') + text;
+        els[key].row.dataset.state = state;
+        const warns = Object.keys(states).filter(k => states[k] === 'warn').length;
+        els.system.v.textContent = warns ? '! ' + D.warn + ' (' + warns + ')' : D.ok;
+        els.system.row.dataset.state = warns ? 'warn' : 'ok';
+      };
+      defs.forEach(([key]) => { if (key !== 'system') { els[key].v.textContent = D.checking; els[key].row.dataset.state = 'off'; } });
+      els.system.v.textContent = D.checking;
+
+      // o que dá para saber na hora
+      const isFile = location.protocol === 'file:';
+      put('addr', isFile ? D.fileNote : window.Capacitor ? D.app : D.server + ' (' + location.host + ')', isFile ? 'warn' : 'off');
+      const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+      put('mode', window.Capacitor ? D.app : standalone ? D.installed : D.browser, 'off');
+      put('version', 'v' + APP_VERSION, 'off');
+      put('net', navigator.onLine === false ? D.off : D.on, 'off');
+      let storageOk = false;
+      try { storageOk = store.set('retro.diag', '1') && store.get('retro.diag') === '1'; localStorage.removeItem('retro.diag'); } catch (e) {}
+      put('storage', storageOk ? D.ok : D.err, storageOk ? 'ok' : 'warn');
+
+      // o que espera resposta
+      const eng = await engineStatus(); put('engine', eng[0], eng[1]);
+      try {
+        const per = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : null;
+        put('persist', per === null ? D.na : per ? D.yes : D.no, 'off');
+      } catch (e) { put('persist', D.na, 'off'); }
+      try {
+        if (isFile || !('serviceWorker' in navigator)) put('offline', D.na, 'off');
+        else {
+          const has = (await caches.keys()).some(k => k.startsWith('retro-tradutor-app-')), ctl = !!navigator.serviceWorker.controller;
+          put('offline', has && ctl ? D.offReady : D.offNot, has && ctl ? 'ok' : 'off');
+        }
+      } catch (e) { put('offline', D.na, 'off'); }
+      const sc = await packsCard.scan(false);
+      const langs = Object.entries(sc.langs).filter(([k, v]) => k !== 'en' && v.s !== 'soon').map(([, v]) => v);
+      const bad = langs.find(v => v.s === 'error');
+      if (bad) {
+        const why = sc.regErr || bad.why || (bad.dirs.find(d => d.why) || {}).why || '';
+        put('packs', T.packs.states.error + (why ? ': ' + why : ''), 'warn');
+      } else {
+        put('packs', D.packsSum.replace('{a}', String(langs.filter(v => v.s === 'active').length)).replace('{n}', String(langs.filter(v => v.s === 'none').length)), 'off');
+      }
+    }
+    $('dheading').textContent = D.heading; $('dBack').textContent = D.back; $('dRefresh').textContent = D.refresh;
+    $('dnote').textContent = D.note; $('card-diag').setAttribute('aria-label', D.heading);
+    $('dBack').onclick = leave;
+    $('dRefresh').onclick = async () => { await packsCard.scan(true); run(); };
+    ON_SHOW.diag = run;
+    return { run };
+  })();
+  $('sys').onclick = () => openOver('diag', $('sys'));
+  $('eng').onclick = () => openOver('diag', $('eng'));
+
+  /* ==========================================================
+     MANUAL
+     ========================================================== */
+  (() => {
+    const A = T.manual, body = $('maBody');
+    const add = (title, text, cls) => {
+      const w = document.createElement('div'); w.className = 'mrule';
+      const b = document.createElement('b'); b.textContent = title;
+      const p = document.createElement('p'); p.textContent = text;
+      w.append(b, p); body.appendChild(w);
+    };
+    const now = document.createElement('p'); now.className = 'gnote'; now.textContent = A.now; body.appendChild(now);
+    A.rules.forEach(([t, x]) => add(t, x));
+    add(A.credits[0], A.credits[1]);
+    $('maHeading').textContent = A.heading; $('maBack').textContent = A.back; $('card-manual').setAttribute('aria-label', A.heading);
+    $('maBack').onclick = leave;
+  })();
+
+  /* ==========================================================
+     MENU — Manual, Pacotes de idioma, Diagnóstico (+ INSTALAR e NOVA VERSÃO quando existirem)
+     ========================================================== */
+  const menuApi = (() => {
+    const M = T.menu, base = [['manual', M.manual], ['packs', M.packs], ['diag', M.diag]];
+    const extra = [];                         // { id, label, run }
+    const ol = $('mnList');
+    const all = () => base.map(([id, label]) => ({ id, label })).concat(extra);
+    const act = it => { if (it.run) it.run(); else openOver(it.id, $('mi-' + it.id), 'menu'); };
+    function build() {
+      ol.textContent = '';
+      all().forEach((it, k) => {
+        const li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('span'), s = document.createElement('span');
+        b.type = 'button'; b.id = 'mi-' + it.id; n.className = 'mn'; n.textContent = String(k + 1); s.textContent = it.label;
+        b.append(n, s); b.onclick = () => act(it); li.appendChild(b); ol.appendChild(li);
+      });
+      $('openMenu').textContent = M.open + (extra.some(x => x.id === 'update') ? ' !' : '');
+    }
+    document.addEventListener('keydown', e => {        // teclas 1 a 9 abrem o item (no computador)
+      if ($('card-menu').hidden || e.ctrlKey || e.metaKey || e.altKey || !/^[1-9]$/.test(e.key)) return;
+      const it = all()[+e.key - 1]; if (it) { e.preventDefault(); act(it); }
+    });
+    $('mnHeading').textContent = M.heading; $('mnBack').textContent = M.back; $('card-menu').setAttribute('aria-label', M.heading);
+    $('mnBack').onclick = leave;
+    $('openMenu').onclick = () => openOver('menu', $('openMenu'));
+    ON_SHOW.menu = () => { const f = ol.querySelector('button'); if (f && !$('card-menu').contains(document.activeElement)) f.focus(); };
+    build();
+    return {
+      set(id, label, run) { const i = extra.findIndex(x => x.id === id); if (i >= 0) extra.splice(i, 1); extra.push({ id, label, run }); build(); },
+      remove(id) { const i = extra.findIndex(x => x.id === id); if (i >= 0) { extra.splice(i, 1); build(); } }
+    };
+  })();
+
+  /* ==========================================================
+     PWA — o app abre sem internet e dá para instalar na tela inicial.
+     Só o app fica guardado (cache do service worker); os pacotes de idioma têm cache próprio.
+     Versão nova nunca troca sozinha: aparece "NOVA VERSÃO" no Menu e só troca ao toque.
+     ========================================================== */
+  (() => {
+    if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+    let deferred = null, reloading = false;
+    const hadController = !!navigator.serviceWorker.controller;
+    addEventListener('beforeinstallprompt', e => {
+      e.preventDefault(); deferred = e;
+      menuApi.set('install', T.menu.install, async () => {
+        const d = deferred; if (!d) return;
+        deferred = null; menuApi.remove('install');
+        try { d.prompt(); await d.userChoice; } catch (x) {}
+      });
+    });
+    addEventListener('appinstalled', () => { deferred = null; menuApi.remove('install'); });
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloading || !hadController) return;      // a primeira instalação também dispara isto: não recarrega
+      reloading = true; location.reload();
+    });
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      const offer = w => menuApi.set('update', T.menu.update, () => w.postMessage('skip-waiting'));
+      if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
+      reg.addEventListener('updatefound', () => {
+        const w = reg.installing; if (!w) return;
+        w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) offer(w); });
+      });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+    }).catch(() => {});
+  })();
+
+  /* ==========================================================
+     INÍCIO
+     ========================================================== */
+  document.documentElement.lang = LANG;
+  document.title = T.title;
+  app.setAttribute('aria-label', T.aria);
+  engText(ENGINE.label, false);
+  $('inLabel').textContent = R.inLabel; $('outLabel').textContent = R.outLabel;
+  src.placeholder = R.inPh; dst.dataset.ph = R.outPh;
+  $('go').textContent = R.go; $('clear').textContent = R.clear; $('copy').textContent = R.copy;
+  $('openSettings').textContent = R.settingsBtn; $('openMenu').textContent = T.menu.open;
+  $('swap').setAttribute('aria-label', R.swap);
+  $('pickBack').textContent = R.back; $('card-pick').setAttribute('aria-label', R.fromAria);
+  $('card-tr').setAttribute('aria-label', T.title);
+  $('sys').textContent = T.sys.unknown;
+  renderLangs(); updateSys(); showCard('tr');
+</script>
+</body>
+</html>
